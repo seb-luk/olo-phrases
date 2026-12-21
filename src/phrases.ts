@@ -35,8 +35,8 @@ export interface GetOptions {
   readonly locale?: string | readonly unknown[];
   /** Values for the substitutes, by key. A number in `count` also chooses the numerus of embeds with `count`. */
   readonly values?: Readonly<Record<string, PhraseValue>>;
-  /** The form, if the phrase is a term. See `Word.inflect` of `olo-locale/word`. */
-  readonly form?: WordRequest;
+  /** The form, if the phrase is a term. See `Word.inflect` of `olo-locale/word`. The locale is the one of the phrase. */
+  readonly form?: Omit<WordRequest, 'locale'>;
 }
 
 /** What `load` did, for each domain and locale it asked the loader for. */
@@ -127,6 +127,14 @@ export function createPhrases<T extends string>(options: PhrasesOptions<T>): Phr
     if (locale === undefined) {
       throw new TypeError(`The locale "${catalogue.locale}" of the catalogue "${catalogue.domain}" isn't supported.`);
     }
+    // A term may give its own locale, but it has to be the one of its catalogue.
+    for (const [key, phrase] of Object.entries(catalogue.phrases)) {
+      if (isTerm(phrase) && phrase.locale !== undefined && locales.from(phrase.locale) !== locale) {
+        throw new TypeError(
+          `The term "${key}" has the locale "${phrase.locale}", but its catalogue "${catalogue.domain}" is in "${locale}".`,
+        );
+      }
+    }
     return { catalogue, locale };
   };
 
@@ -167,7 +175,7 @@ export function createPhrases<T extends string>(options: PhrasesOptions<T>): Phr
   ): PhraseTextElement => {
     const { phrase, locale } = found;
     if (isTerm(phrase))
-      return { type: 'text', role: 'phrase', content: Word.inflect(phrase, locale, selection.request) };
+      return { type: 'text', role: 'phrase', content: Word.inflect(phrase, { ...selection.request, locale }) };
 
     const requests = PhraseText.requests(phrase);
     if (requests.length === 0) return phrase;

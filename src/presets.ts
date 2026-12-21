@@ -19,50 +19,24 @@ export const oloteoPhrases: readonly CatalogueSource[] = [
     locale: 'en-GB',
     phrases: {
       content: {
-        text: 'content',
+        unmarked: ['content'],
         class: 'substantivum',
+        genus: ['neutrum'],
       },
       operation: {
-        text: 'action',
+        unmarked: ['action'],
         class: 'substantivum',
-        forms: {
-          nominativ: {
-            singular: {
-              neutrum: ['the', 'action'],
-            },
-            plural: {
-              neutrum: ['the', 'actions'],
-            },
-          },
-        },
+        genus: ['neutrum'],
       },
       request: {
-        text: 'request',
+        unmarked: ['request'],
         class: 'substantivum',
-        forms: {
-          nominativ: {
-            singular: {
-              neutrum: ['the', 'request'],
-            },
-            plural: {
-              neutrum: ['the', 'requests'],
-            },
-          },
-        },
+        genus: ['neutrum'],
       },
       update: {
-        text: 'update',
+        unmarked: ['update'],
         class: 'substantivum',
-        forms: {
-          nominativ: {
-            singular: {
-              neutrum: ['the', 'update'],
-            },
-            plural: {
-              neutrum: ['the', 'updates'],
-            },
-          },
-        },
+        genus: ['neutrum'],
       },
       badRequest:
         'Some parameters of your [request](common_request){.embed} do not match the specifications. Please check your entries.',
@@ -89,156 +63,24 @@ export const oloteoPhrases: readonly CatalogueSource[] = [
     locale: 'de-DE',
     phrases: {
       content: {
-        text: 'Inhalt',
+        unmarked: ['Inhalt'],
         class: 'substantivum',
-        forms: {
-          nominativ: {
-            singular: {
-              masculinum: ['der', 'Inhalt'],
-            },
-            plural: {
-              masculinum: ['die', 'Inhalte'],
-            },
-          },
-          genitiv: {
-            singular: {
-              masculinum: ['des', 'Inhalts'],
-            },
-            plural: {
-              masculinum: ['der', 'Inhalte'],
-            },
-          },
-          dativ: {
-            singular: {
-              masculinum: ['dem', 'Inhalt'],
-            },
-            plural: {
-              masculinum: ['den', 'Inhalten'],
-            },
-          },
-          accusativ: {
-            singular: {
-              masculinum: ['den', 'Inhalt'],
-            },
-            plural: {
-              masculinum: ['die', 'Inhalte'],
-            },
-          },
-        },
+        genus: ['masculinum'],
       },
       operation: {
-        text: 'Aktion',
+        unmarked: ['Aktion'],
         class: 'substantivum',
-        forms: {
-          nominativ: {
-            singular: {
-              femininum: ['die', 'Aktion'],
-            },
-            plural: {
-              femininum: ['die', 'Aktionen'],
-            },
-          },
-          genitiv: {
-            singular: {
-              femininum: ['der', 'Aktion'],
-            },
-            plural: {
-              femininum: ['der', 'Aktionen'],
-            },
-          },
-          dativ: {
-            singular: {
-              femininum: ['der', 'Aktion'],
-            },
-            plural: {
-              femininum: ['den', 'Aktionen'],
-            },
-          },
-          accusativ: {
-            singular: {
-              femininum: ['die', 'Aktion'],
-            },
-            plural: {
-              femininum: ['die', 'Aktionen'],
-            },
-          },
-        },
+        genus: ['femininum'],
       },
       request: {
-        text: 'Anfrage',
+        unmarked: ['Anfrage'],
         class: 'substantivum',
-        forms: {
-          nominativ: {
-            singular: {
-              femininum: ['die', 'Anfrage'],
-            },
-            plural: {
-              femininum: ['die', 'Anfragen'],
-            },
-          },
-          genitiv: {
-            singular: {
-              femininum: ['der', 'Anfrage'],
-            },
-            plural: {
-              femininum: ['der', 'Anfragen'],
-            },
-          },
-          dativ: {
-            singular: {
-              femininum: ['der', 'Anfrage'],
-            },
-            plural: {
-              femininum: ['den', 'Anfragen'],
-            },
-          },
-          accusativ: {
-            singular: {
-              femininum: ['die', 'Anfrage'],
-            },
-            plural: {
-              femininum: ['die', 'Anfragen'],
-            },
-          },
-        },
+        genus: ['femininum'],
       },
       update: {
-        text: 'Änderung',
+        unmarked: ['Änderung'],
         class: 'substantivum',
-        forms: {
-          nominativ: {
-            singular: {
-              femininum: ['die', 'Änderung'],
-            },
-            plural: {
-              femininum: ['die', 'Änderungen'],
-            },
-          },
-          genitiv: {
-            singular: {
-              femininum: ['der', 'Änderung'],
-            },
-            plural: {
-              femininum: ['der', 'Änderungen'],
-            },
-          },
-          dativ: {
-            singular: {
-              femininum: ['der', 'Änderung'],
-            },
-            plural: {
-              femininum: ['den', 'Änderungen'],
-            },
-          },
-          accusativ: {
-            singular: {
-              femininum: ['die', 'Änderung'],
-            },
-            plural: {
-              femininum: ['die', 'Änderungen'],
-            },
-          },
-        },
+        genus: ['femininum'],
       },
       badRequest:
         'Einige Parameter Ihrer [Anfrage](common_request){.embed selector="genitiv"} entsprechen nicht den Vorgaben. Bitte überprüfen Sie Ihre Eingaben.',
@@ -269,47 +111,47 @@ export const oloteoPhrases: readonly CatalogueSource[] = [
     locale: 'en-GB',
     phrases: {
       'entity-identification': {
-        text: 'technical metadata',
+        unmarked: ['technical metadata'],
         class: 'substantivum',
       },
       'entity-metaData': {
-        text: 'title and description',
+        unmarked: ['title and description'],
         class: 'substantivum',
       },
       'entity-artifact': {
-        text: 'cores',
+        unmarked: ['cores'],
         class: 'substantivum',
       },
       'entity-properties': {
-        text: 'properties',
+        unmarked: ['properties'],
         class: 'substantivum',
       },
       'entity-relations': {
-        text: 'relations',
+        unmarked: ['relations'],
         class: 'substantivum',
       },
       'entity-structures': {
-        text: 'structure',
+        unmarked: ['structure'],
         class: 'substantivum',
       },
       'entity-exemplars': {
-        text: 'exemplars',
+        unmarked: ['exemplars'],
         class: 'substantivum',
       },
       'entity-contents': {
-        text: 'content',
+        unmarked: ['content'],
         class: 'substantivum',
       },
       'entity-sources': {
-        text: 'sources',
+        unmarked: ['sources'],
         class: 'substantivum',
       },
       'entity-aspects': {
-        text: 'aspects',
+        unmarked: ['aspects'],
         class: 'substantivum',
       },
       'entity-clients': {
-        text: 'clients',
+        unmarked: ['clients'],
         class: 'substantivum',
       },
       badPayload:
@@ -344,47 +186,47 @@ export const oloteoPhrases: readonly CatalogueSource[] = [
     locale: 'de-DE',
     phrases: {
       'entity-identification': {
-        text: 'Technische Metadaten',
+        unmarked: ['Technische Metadaten'],
         class: 'substantivum',
       },
       'entity-metaData': {
-        text: 'Titel und Beschreibungen',
+        unmarked: ['Titel und Beschreibungen'],
         class: 'substantivum',
       },
       'entity-artifact': {
-        text: 'Begriffskerne',
+        unmarked: ['Begriffskerne'],
         class: 'substantivum',
       },
       'entity-properties': {
-        text: 'Eigenschaften',
+        unmarked: ['Eigenschaften'],
         class: 'substantivum',
       },
       'entity-relations': {
-        text: 'Beziehungen',
+        unmarked: ['Beziehungen'],
         class: 'substantivum',
       },
       'entity-structures': {
-        text: 'Strukturen',
+        unmarked: ['Strukturen'],
         class: 'substantivum',
       },
       'entity-exemplars': {
-        text: 'Exemplare',
+        unmarked: ['Exemplare'],
         class: 'substantivum',
       },
       'entity-contents': {
-        text: 'Inhalte',
+        unmarked: ['Inhalte'],
         class: 'substantivum',
       },
       'entity-sources': {
-        text: 'Quellen',
+        unmarked: ['Quellen'],
         class: 'substantivum',
       },
       'entity-aspects': {
-        text: 'Aspekte',
+        unmarked: ['Aspekte'],
         class: 'substantivum',
       },
       'entity-clients': {
-        text: 'Nutzer',
+        unmarked: ['Nutzer'],
         class: 'substantivum',
       },
       badPayload:

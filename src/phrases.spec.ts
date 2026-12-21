@@ -10,17 +10,17 @@ const toText = PhraseText.exporter(plain);
 const text = (element: PhraseTextElement | undefined) => (element ? toText(element) : undefined);
 
 const item = {
-  text: 'item',
+  unmarked: ['item'],
   class: 'substantivum',
-  forms: {
+  declination: {
     nominativ: { singular: { neutrum: ['the', 'item'] }, plural: { neutrum: ['the', 'items'] } },
   },
 };
 
 const content = {
-  text: 'Inhalt',
+  unmarked: ['Inhalt'],
   class: 'substantivum',
-  forms: {
+  declination: {
     nominativ: { singular: { masculinum: ['der', 'Inhalt'] }, plural: { masculinum: ['die', 'Inhalte'] } },
     genitiv: { singular: { masculinum: ['des', 'Inhalts'] }, plural: { masculinum: ['der', 'Inhalte'] } },
     dativ: { plural: { masculinum: ['den', 'Inhalten'] } },
@@ -28,9 +28,9 @@ const content = {
 };
 
 const save = {
-  text: 'speichern',
+  unmarked: ['speichern'],
   class: 'verbum',
-  forms: {
+  conjugation: {
     infinite: { particip: ['gespeichert'] },
     finite: {
       active: {
@@ -55,7 +55,7 @@ const catalogues = [
       notFound: 'Der angeforderte [Inhalt](common_content){.embed} ist nicht verfügbar.',
       content,
       save,
-      and: { text: 'und', class: 'coniunctio' },
+      and: { unmarked: ['und'], class: 'coniunctio' },
     },
   },
   { domain: 'common', locale: 'de-CH', phrases: { greeting: 'Grüezi' } },
@@ -149,6 +149,16 @@ describe('createPhrases', () => {
     expect(() => phrases.add({ domain: 'common', locale: 'fr-FR', phrases: {} })).toThrow(TypeError);
     expect(() => phrases.add({ domain: 'common', locale: 'de-DE', phrases: { bad_key: 'x' } })).toThrow();
     expect(() => createPhrases({ locales: AppLocale, catalogues: [{}] })).toThrow();
+  });
+
+  it('accepts a term in the locale of its catalogue, and rejects one in another', () => {
+    const { phrases } = setup();
+    const word = { unmarked: ['Baum'], class: 'substantivum', genus: ['masculinum'] };
+    phrases.add({ domain: 'common', locale: 'de-DE', phrases: { tree: { ...word, locale: 'de' } } });
+    expect(text(phrases.get('common_tree', { locale: 'de-DE', form: { casus: 'genitiv' } }))).toBe('Baums');
+    expect(() =>
+      phrases.add({ domain: 'common', locale: 'de-DE', phrases: { tree: { ...word, locale: 'en-GB' } } }),
+    ).toThrow(new TypeError('The term "tree" has the locale "en-GB", but its catalogue "common" is in "de-DE".'));
   });
 
   it('keeps two stores apart', () => {

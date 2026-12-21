@@ -34,16 +34,22 @@ const phrases = createPhrases({
       locale: 'de-DE',
       phrases: {
         notFound: 'Der angeforderte [Inhalt](common_content){.embed} ist nicht verfügbar.',
-        content: { text: 'Inhalt', class: 'substantivum' },
+        missingTitle: 'Der Titel des [Inhalts](common_content){.embed selector="genitiv"} fehlt.',
+        content: { unmarked: ['Inhalt'], class: 'substantivum', genus: ['masculinum'] },
       },
     },
   ],
 });
 
+const toText = PhraseText.exporter(plain);
 const text = phrases.get('common_notFound', { locale: 'de-CH' });
-PhraseText.exporter(plain)(text!); // 'Der angeforderte Inhalt ist nicht verfügbar.'
+toText(text!); // 'Der angeforderte Inhalt ist nicht verfügbar.'
 text?.lang; // 'de-DE', the locale it was found in
+
+toText(phrases.get('common_missingTitle', { locale: 'de-DE' })!); // 'Der Titel des Inhalts fehlt.'
 ```
+
+`content` is a word, not a string, because `missingTitle` asks for its genitive. The rules of `olo-locale` build "Inhalts" from the word and its genus. A term that is only ever embedded in its basic form can be a string.
 
 ## Phrases and catalogues
 
@@ -57,13 +63,12 @@ A **catalogue** holds the phrases of one domain in one locale, as plain JSON:
   "locale": "de-DE",
   "phrases": {
     "badPayload": "[Teil]{key=part} des [Inhalts](common_content){.embed selector=\"genitiv\"} entspricht nicht den Vorgaben.",
-    "content": {
-      "text": "Inhalt",
+    "content": { "unmarked": ["Inhalt"], "class": "substantivum", "genus": ["masculinum"] },
+    "tree": {
+      "unmarked": ["Baum"],
       "class": "substantivum",
-      "forms": {
-        "nominativ": { "singular": { "masculinum": ["der", "Inhalt"] }, "plural": { "masculinum": ["die", "Inhalte"] } },
-        "genitiv": { "singular": { "masculinum": ["des", "Inhalts"] } }
-      }
+      "genus": ["masculinum"],
+      "declination": { "nominativ": { "plural": { "masculinum": ["die", "Bäume"] } } }
     }
   }
 }
@@ -73,13 +78,16 @@ A phrase is one of these:
 
 - **A string in the Markdown dialect** of `olo-rich-text`. The syntax is in its [dialect reference](https://github.com/seb-luk/olo-rich-text/blob/main/docs/reference/dialect.md).
 - **Rich text as JSON.**
-- **A term:** a word from [`olo-locale/word`](https://github.com/seb-luk/olo-locale#words), with its unmarked `text`, its word class in `class`, and its `forms`. The word class says what the forms are:
+- **A term:** a word from [`olo-locale/word`](https://github.com/seb-luk/olo-locale#words), with the fields of the old `Word`: its `unmarked` form in parts, its word class in `class`, its genders in `genus`, and its `declination` or `conjugation`. It may give its `locale`, which has to be the locale of the catalogue, or the catalogue is rejected. The word class decides how it is inflected:
 
-  | `class` | `forms` |
+  | `class` | Forms |
   | --- | --- |
-  | `substantivum`, `adiectivum`, `participium`, `numerale`, `determinativum`, `pronomen` | a `Declination` from `olo-locale/grammar` |
-  | `verbum` | a `Conjugation` from `olo-locale/grammar` |
+  | `substantivum` | Built by the rules of the language from `unmarked` and the first `genus`, for German and English. An irregular plural, such as "Bäume", goes into `declination.nominativ.plural`. |
+  | `adiectivum`, `participium`, `numerale`, `determinativum`, `pronomen` | `declination`, a `Declination` from `olo-locale/grammar` |
+  | `verbum` | `conjugation`, a `Conjugation` from `olo-locale/grammar` |
   | `adverbium`, `adpositio`, `coniunctio` | none |
+
+  A noun's `declination` replaces the cells that the rules get wrong, such as the weak "des Menschen". A noun without a `genus` uses its `declination` as it is.
 
 `CatalogueSchema` checks a catalogue and reports every error with its path. `z.toJSONSchema(CatalogueSchema, { io: 'input' })` gives a JSON Schema for editors that checks the domain, the locale and the names of the phrases. The phrases themselves are checked when the catalogue is added.
 
@@ -97,7 +105,7 @@ phrases.has('common_notFound', { locale: 'de-CH' }); // true
 1. **The locale** is a tag or a list of tags. The app's definition turns it into a request with its fallbacks, which always ends with the default locale. The phrase comes from the first locale of the request that has it.
 2. **The fallback domain.** If no locale has the phrase in its own domain, the same key is looked up in `common`. Set `fallbackDomain` to another domain, or to `false`.
 3. **Embeds** are filled in. An embedded phrase comes from the locale of the phrase around it first, so a text doesn't mix `de-DE` and `de-CH`, then from the request.
-4. **Forms.** The `selector` of an embed names the form of a term with the values of `olo-locale/grammar`: `genitiv`, `dativ plural`, `third plural` for a verb, `particip` for a participle. Without a form that fits, the term's `text` is used. A noun comes without its determiner, unless the selector has `determiner`.
+4. **Forms.** The `selector` of an embed names the form of a term with the values of `olo-locale/grammar`: `genitiv`, `dativ plural`, `third plural` for a verb, `particip` for a participle. Without a form that fits, the term's unmarked text is used. A noun comes without its determiner, unless the selector has `determiner`.
 5. **Values** fill the substitutes, such as `[Teil]{key=part}`. Numbers are formatted in the language of the phrase.
 6. **Counts.** An embed with the part `count` takes its numerus from the value `count`: `[n]{key=count} [Inhalte](common_content){.embed selector="count"} gespeichert.` gives "1 Inhalt gespeichert." and "3 Inhalte gespeichert.".
 
@@ -137,11 +145,24 @@ createPhrases({ locales: AppLocale, catalogues: [...oloteoPhrases, ...myCatalogu
 | Export | What it is |
 | --- | --- |
 | `createPhrases(options)` | Creates a store with `get`, `has`, `add` and `load` |
-| `PhrasesOptions`, `Phrases`, `GetOptions`, `Loader`, `LoadReport`, `PhraseValue` | The types of the store. `form` of `GetOptions` is a `WordRequest` of `olo-locale/word`. |
+| `PhrasesOptions`, `Phrases`, `GetOptions`, `Loader`, `LoadReport`, `PhraseValue` | The types of the store. `form` of `GetOptions` is a `WordRequest` of `olo-locale/word`, without its `locale`. |
 | `PhraseId`, `PhraseIdData` | The id class, from `defineId` of `olo-id` |
 | `PhraseText`, `PhraseTextElement` | The rich-text definition of phrases, for exporters and types |
 | `CatalogueSchema`, `Catalogue`, `Phrase`, `PhraseSource`, `isTerm` | The schema of a catalogue and its types. A term is a `WordData` of `olo-locale/word`. |
 | `oloteoPhrases`, `CatalogueSource` | The preset |
+
+## Moving from 0.1 to 0.2
+
+A term is a `Word` of `olo-locale/word` now, with the fields of the old `Word` of the Oloteo libraries:
+
+| 0.1 | 0.2 |
+| --- | --- |
+| `{ text: 'Inhalt', class: 'substantivum', forms: { … } }` | `{ unmarked: ['Inhalt'], class: 'substantivum', genus: ['masculinum'] }`. The rules build the forms of the noun. |
+| `forms` of a noun or another declined word | `declination`, only for the cells that the rules get wrong, or for words without rules |
+| `forms` of a verb | `conjugation` |
+| `Term` | `WordData` from `olo-locale/word` |
+| `FormRequest` | `WordRequest` from `olo-locale/word`, which also takes the options of gender-inclusive forms |
+| No locale on a term | `locale`, optional, and it has to match the catalogue |
 
 ## Moving from the old library
 

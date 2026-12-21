@@ -1,6 +1,6 @@
 {
   "name": "olo-phrases",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Localised phrases and terms as rich text, with locale fallbacks, grammatical forms and loading on demand",
   "license": "MIT",
   "author": "Sebastian Luksic",
@@ -43,7 +43,7 @@
   },
   "dependencies": {
     "olo-id": "^0.2.0",
-    "olo-locale": "^0.2.2",
+    "olo-locale": "^0.3.0",
     "olo-logger": "^0.2.0",
     "olo-rich-text": "^0.1.0"
   },

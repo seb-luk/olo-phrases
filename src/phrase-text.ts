@@ -60,8 +60,8 @@ export type PhraseTextElement = RichTextOf<typeof PhraseText>;
 
 /** What a selector asks for. */
 export interface FormSelection {
-  /** The form of the term, without the count that the values give. */
-  readonly request: WordRequest;
+  /** The form of the term, without the count that the values give. The store adds the locale. */
+  readonly request: Omit<WordRequest, 'locale'>;
   /** Whether the numerus follows the value `count`. */
   readonly count: boolean;
 }

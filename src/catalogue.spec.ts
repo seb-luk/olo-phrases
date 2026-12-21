@@ -43,13 +43,14 @@ describe('CatalogueSchema', () => {
   it('accepts terms whose forms fit their word class', () => {
     const result = catalogue({
       content: {
-        text: 'Inhalt',
+        unmarked: ['Inhalt'],
         class: 'substantivum',
-        forms: { genitiv: { singular: { masculinum: ['des', 'Inhalts'] } } },
+        genus: ['masculinum'],
+        declination: { genitiv: { singular: { masculinum: ['des', 'Inhalts'] } } },
       },
-      save: { text: 'speichern', class: 'verbum', forms: { infinite: { particip: ['gespeichert'] } } },
-      and: { text: 'und', class: 'coniunctio' },
-      word: { text: 'Wort', class: 'substantivum' },
+      save: { unmarked: ['speichern'], class: 'verbum', conjugation: { infinite: { particip: ['gespeichert'] } } },
+      and: { unmarked: ['und'], class: 'coniunctio' },
+      word: { unmarked: ['Wort'], class: 'substantivum' },
     });
     expect(result.error).toBeUndefined();
     const phrases = Object.values(result.data?.phrases ?? {});
@@ -58,16 +59,23 @@ describe('CatalogueSchema', () => {
 
   it('rejects forms that don\u2019t fit the word class', () => {
     // An unknown key is reported at the object that has it.
-    expect(issuesOf(catalogue({ save: { text: 'speichern', class: 'verbum', forms: { genitiv: {} } } }))).toEqual([
-      'phrases.save.forms',
+    expect(issuesOf(catalogue({ save: { unmarked: ['speichern'], class: 'verbum', declination: {} } }))).toEqual([
+      'phrases.save.declination',
     ]);
-    expect(issuesOf(catalogue({ and: { text: 'und', class: 'coniunctio', forms: {} } }))).toEqual(['phrases.and']);
-    expect(issuesOf(catalogue({ x: { text: 'x', class: 'noun' } }))).toEqual(['phrases.x.class']);
+    expect(
+      issuesOf(catalogue({ save: { unmarked: ['speichern'], class: 'verbum', conjugation: { genitiv: {} } } })),
+    ).toEqual(['phrases.save.conjugation']);
+    expect(issuesOf(catalogue({ and: { unmarked: ['und'], class: 'coniunctio', declination: {} } }))).toEqual([
+      'phrases.and.declination',
+    ]);
+    expect(issuesOf(catalogue({ x: { unmarked: ['x'], class: 'noun' } }))).toEqual(['phrases.x.class']);
     expect(
       issuesOf(
-        catalogue({ x: { text: 'x', class: 'substantivum', forms: { genitiv: { singular: { masculinum: [] } } } } }),
+        catalogue({
+          x: { unmarked: ['x'], class: 'substantivum', declination: { genitiv: { singular: { masculinum: [] } } } },
+        }),
       ),
-    ).toEqual(['phrases.x.forms.genitiv.singular.masculinum']);
+    ).toEqual(['phrases.x.declination.genitiv.singular.masculinum']);
   });
 
   it('rejects names with _ or other characters, and links that aren\u2019t phrase ids', () => {
@@ -86,9 +94,9 @@ describe('CatalogueSchema', () => {
     const result = CatalogueSchema.safeParse({
       domain: 'common',
       locale: 1,
-      phrases: { a: 3, b: { text: '', class: 'pronomen' }, c: 'fine' },
+      phrases: { a: 3, b: { unmarked: [''], class: 'pronomen' }, c: 'fine' },
     });
-    expect(issuesOf(result).sort()).toEqual(['locale', 'phrases.a', 'phrases.b.text']);
+    expect(issuesOf(result).sort()).toEqual(['locale', 'phrases.a', 'phrases.b.unmarked.0']);
   });
 });
 
