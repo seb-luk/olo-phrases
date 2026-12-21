@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022"],
+    "types": [],
+    "strict": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "forceConsistentCasingInFileNames": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "skipLibCheck": true,
+    "paths": {
+      "olo-id": ["../olo-id/src/index.ts"],
+      "olo-locale": ["../olo-locale/src/index.ts"],
+      "olo-locale/grammar": ["../olo-locale/src/grammar/index.ts"],
+      "olo-logger": ["../olo-logger/src/index.ts"],
+      "olo-platform": ["../olo-platform/src/index.ts"],
+      "olo-rich-text": ["../olo-rich-text/src/index.ts"],
+      "olo-rich-text/dialect": ["../olo-rich-text/src/dialect/index.ts"],
+      "olo-rich-text/plain": ["../olo-rich-text/src/plain/index.ts"]
+    }
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.lib.json"
+    },
+    {
+      "path": "./tsconfig.spec.json"
+    }
+  ]
+}
