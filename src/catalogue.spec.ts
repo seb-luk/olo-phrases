@@ -110,16 +110,13 @@ describe('PhraseText', () => {
 
   it('reads a selector', () => {
     expect(readSelector(['genitiv', 'distributive-plural', 'determiner'])).toEqual({
-      inflection: { casus: 'genitiv', numerus: 'distributivePlural' },
+      request: { casus: 'genitiv', numerus: 'distributivePlural', determiner: true },
       count: false,
-      determiner: true,
     });
     expect(readSelector(['particip', 'count'])).toEqual({
-      inflection: {},
-      nonfinity: 'particip',
+      request: { nonfinity: 'particip', determiner: false },
       count: true,
-      determiner: false,
     });
-    expect(readSelector()).toEqual({ inflection: {}, count: false, determiner: false });
+    expect(readSelector()).toEqual({ request: { determiner: false }, count: false });
   });
 });

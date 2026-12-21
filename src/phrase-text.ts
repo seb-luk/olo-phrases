@@ -10,6 +10,7 @@ import {
   Tempus,
   Voice,
 } from 'olo-locale/grammar';
+import type { WordRequest } from 'olo-locale/word';
 import { defineRichText, type RichTextOf } from 'olo-rich-text';
 import { PhraseId } from './phrase-id.js';
 
@@ -59,14 +60,10 @@ export type PhraseTextElement = RichTextOf<typeof PhraseText>;
 
 /** What a selector asks for. */
 export interface FormSelection {
-  /** The inflection, without the numerus that a count gives. */
-  readonly inflection: InflectionRequest;
-  /** A nonfinite form of a verb, such as the participle. */
-  readonly nonfinity?: Nonfinity;
+  /** The form of the term, without the count that the values give. */
+  readonly request: WordRequest;
   /** Whether the numerus follows the value `count`. */
   readonly count: boolean;
-  /** Whether a noun keeps its determiner. */
-  readonly determiner: boolean;
 }
 
 /** Reads the parts of a selector. Unknown parts can't occur, because the schema rejects them. */
@@ -79,9 +76,11 @@ export function readSelector(selector: readonly string[] = []): FormSelection {
     else if (meaning) inflection[meaning[0]] = meaning[1];
   }
   return {
-    inflection: inflection as InflectionRequest,
-    ...(nonfinity && { nonfinity }),
+    request: {
+      ...(inflection as InflectionRequest),
+      ...(nonfinity && { nonfinity }),
+      determiner: selector.includes(determinerPart),
+    },
     count: selector.includes(countPart),
-    determiner: selector.includes(determinerPart),
   };
 }

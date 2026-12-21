@@ -6,7 +6,7 @@ Localised phrases and terms as rich text. An app keeps its interface texts and t
 > This repository is a public distribution mirror of `olo-phrases`. Core development takes place in a private monorepo; commits here correspond to tagged releases and verified syncs.
 
 - **Locale fallbacks** from the app's [`olo-locale`](https://github.com/seb-luk/olo-locale) definition
-- **Phrases built from phrases:** a message embeds a term, declined or conjugated with `olo-locale/grammar`
+- **Phrases built from phrases:** a message embeds a term, a `Word` of `olo-locale/word`, in the form the sentence needs, chosen from the forms of its word class
 - **Plurals:** a count chooses the singular or the plural of an embedded term
 - **Loading on demand** through a loader of the app, in the browser or on the server
 - **Rich text** from [`olo-rich-text`](https://github.com/seb-luk/olo-rich-text), written in its Markdown dialect, exported to HTML, Markdown or plain text
@@ -73,7 +73,7 @@ A phrase is one of these:
 
 - **A string in the Markdown dialect** of `olo-rich-text`. The syntax is in its [dialect reference](https://github.com/seb-luk/olo-rich-text/blob/main/docs/reference/dialect.md).
 - **Rich text as JSON.**
-- **A term:** a single word or noun phrase with `text`, its word class in `class`, and its `forms`. The word class says what the forms are:
+- **A term:** a word from [`olo-locale/word`](https://github.com/seb-luk/olo-locale#words), with its unmarked `text`, its word class in `class`, and its `forms`. The word class says what the forms are:
 
   | `class` | `forms` |
   | --- | --- |
@@ -137,10 +137,10 @@ createPhrases({ locales: AppLocale, catalogues: [...oloteoPhrases, ...myCatalogu
 | Export | What it is |
 | --- | --- |
 | `createPhrases(options)` | Creates a store with `get`, `has`, `add` and `load` |
-| `PhrasesOptions`, `Phrases`, `GetOptions`, `FormRequest`, `Loader`, `LoadReport`, `PhraseValue` | The types of the store |
+| `PhrasesOptions`, `Phrases`, `GetOptions`, `Loader`, `LoadReport`, `PhraseValue` | The types of the store. `form` of `GetOptions` is a `WordRequest` of `olo-locale/word`. |
 | `PhraseId`, `PhraseIdData` | The id class, from `defineId` of `olo-id` |
 | `PhraseText`, `PhraseTextElement` | The rich-text definition of phrases, for exporters and types |
-| `CatalogueSchema`, `Catalogue`, `Phrase`, `PhraseSource`, `Term`, `isTerm` | The schema of a catalogue and its types |
+| `CatalogueSchema`, `Catalogue`, `Phrase`, `PhraseSource`, `isTerm` | The schema of a catalogue and its types. A term is a `WordData` of `olo-locale/word`. |
 | `oloteoPhrases`, `CatalogueSource` | The preset |
 
 ## Moving from the old library

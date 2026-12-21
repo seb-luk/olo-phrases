@@ -6,6 +6,7 @@
       "olo-id": ["../../dist/packages/olo-id/index.d.ts"],
       "olo-locale": ["../../dist/packages/olo-locale/index.d.ts"],
       "olo-locale/grammar": ["../../dist/packages/olo-locale/grammar/index.d.ts"],
+      "olo-locale/word": ["../../dist/packages/olo-locale/word/index.d.ts"],
       "olo-logger": ["../../dist/packages/olo-logger/index.d.ts"],
       "olo-platform": ["../../dist/packages/olo-platform/index.d.ts"],
       "olo-rich-text": ["../../dist/packages/olo-rich-text/index.d.ts"],

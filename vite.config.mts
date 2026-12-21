@@ -9,6 +9,7 @@ const { NX_WORKSPACE_ROOT } = process.env;
 const sources: Record<string, string> = {
   'olo-id': '../olo-id/src/index.ts',
   'olo-locale/grammar': '../olo-locale/src/grammar/index.ts',
+  'olo-locale/word': '../olo-locale/src/word/index.ts',
   'olo-locale': '../olo-locale/src/index.ts',
   'olo-logger': '../olo-logger/src/index.ts',
   'olo-platform': '../olo-platform/src/index.ts',

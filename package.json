@@ -43,7 +43,7 @@
   },
   "dependencies": {
     "olo-id": "^0.2.0",
-    "olo-locale": "^0.2.1",
+    "olo-locale": "^0.2.2",
     "olo-logger": "^0.2.0",
     "olo-rich-text": "^0.1.0"
   },

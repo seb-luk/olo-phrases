@@ -10,13 +10,11 @@ export {
   isTerm,
   type Phrase,
   type PhraseSource,
-  type Term,
 } from './catalogue.js';
 export { PhraseId, type PhraseIdData } from './phrase-id.js';
 export { PhraseText, type PhraseTextElement } from './phrase-text.js';
 export {
   createPhrases,
-  type FormRequest,
   type GetOptions,
   type Loader,
   type LoadReport,

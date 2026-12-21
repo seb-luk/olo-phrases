@@ -1,24 +1,8 @@
 import type { LocaleClass } from 'olo-locale';
-import {
-  conjugate,
-  type Declination,
-  decline,
-  type InflectionRequest,
-  type Nonfinity,
-  type WordForm,
-  type WordPart,
-} from 'olo-locale/grammar';
+import { Word, type WordRequest } from 'olo-locale/word';
 import { type Logger, silentLogger } from 'olo-logger';
 import type { SubstituteValue, VocabularyOf } from 'olo-rich-text';
-import {
-  type Catalogue,
-  CatalogueSchema,
-  conjugatedClasses,
-  declinedClasses,
-  isTerm,
-  type Phrase,
-  type Term,
-} from './catalogue.js';
+import { type Catalogue, CatalogueSchema, isTerm, type Phrase } from './catalogue.js';
 import { PhraseId, type PhraseIdData } from './phrase-id.js';
 import { type FormSelection, PhraseText, type PhraseTextElement, readSelector } from './phrase-text.js';
 
@@ -45,22 +29,14 @@ export interface PhrasesOptions<T extends string> {
 /** A value for a substitute: a string, a number or rich text of phrases. */
 export type PhraseValue = SubstituteValue<VocabularyOf<typeof PhraseText>>;
 
-/** The form of a term that `get` returns. */
-export interface FormRequest extends InflectionRequest {
-  /** A nonfinite form of a verb, such as `particip`. */
-  readonly nonfinity?: Nonfinity;
-  /** Whether a noun keeps its determiner. */
-  readonly determiner?: boolean;
-}
-
 /** The options of `get`. */
 export interface GetOptions {
   /** A tag or a request: a list of tags, best first. Without one, the default locale. */
   readonly locale?: string | readonly unknown[];
   /** Values for the substitutes, by key. A number in `count` also chooses the numerus of embeds with `count`. */
   readonly values?: Readonly<Record<string, PhraseValue>>;
-  /** The form, if the phrase is a term. */
-  readonly form?: FormRequest;
+  /** The form, if the phrase is a term. See `Word.inflect` of `olo-locale/word`. */
+  readonly form?: WordRequest;
 }
 
 /** What `load` did, for each domain and locale it asked the loader for. */
@@ -104,39 +80,11 @@ interface Found<T extends string> {
   readonly locale: T;
 }
 
-/** The text of a word part: a compound is joined without a space. */
-const partText = (part: WordPart): string => (typeof part === 'string' ? part : part.join(''));
-
-/** The text of a word form, with or without its determiner. */
-const formText = (form: WordForm, determiner: boolean): string =>
-  form.length === 1 ? partText(form[0]) : determiner ? `${form[0]} ${partText(form[1])}` : partText(form[1]);
-
-const isDeclined = (term: Term): term is Term & { readonly forms?: Declination } =>
-  (declinedClasses as readonly string[]).includes(term.class);
-
-const isConjugated = (term: Term): term is Extract<Term, { class: 'verbum' }> =>
-  (conjugatedClasses as readonly string[]).includes(term.class);
-
-/** The text of a term in the form that is asked for, or its unmarked text. */
-function termText(term: Term, language: string, selection: FormSelection): string {
-  if (isDeclined(term) && term.forms) {
-    const form = decline(term.forms, language, selection.inflection);
-    if (form) return formText(form, selection.determiner);
-  }
-  if (isConjugated(term) && term.forms) {
-    const form = selection.nonfinity
-      ? term.forms.infinite?.[selection.nonfinity]
-      : conjugate(term.forms, language, selection.inflection);
-    if (form) return form.join(' ');
-  }
-  return term.text;
-}
-
 /** Adds the count of the values to a selection that asks for it, unless it names a numerus. */
 function withCount(selection: FormSelection, values: GetOptions['values']): FormSelection {
   const count = values?.['count'];
-  if (!selection.count || typeof count !== 'number' || selection.inflection.numerus) return selection;
-  return { ...selection, inflection: { ...selection.inflection, count } };
+  if (!selection.count || typeof count !== 'number' || selection.request.numerus) return selection;
+  return { ...selection, request: { ...selection.request, count } };
 }
 
 /**
@@ -218,7 +166,8 @@ export function createPhrases<T extends string>(options: PhrasesOptions<T>): Phr
     visiting: ReadonlySet<string>,
   ): PhraseTextElement => {
     const { phrase, locale } = found;
-    if (isTerm(phrase)) return { type: 'text', role: 'phrase', content: termText(phrase, locale, selection) };
+    if (isTerm(phrase))
+      return { type: 'text', role: 'phrase', content: Word.inflect(phrase, locale, selection.request) };
 
     const requests = PhraseText.requests(phrase);
     if (requests.length === 0) return phrase;
@@ -248,11 +197,7 @@ export function createPhrases<T extends string>(options: PhrasesOptions<T>): Phr
     const found = lookup(id, request);
     if (!found) return undefined;
 
-    const { nonfinity, determiner, ...inflection } = form ?? {};
-    const selection = withCount(
-      { inflection, ...(nonfinity && { nonfinity }), count: false, determiner: determiner === true },
-      values,
-    );
+    const selection = withCount({ request: form ?? {}, count: false }, values);
     // The lang comes first, so that substitutes format numbers in the language of the phrase.
     const text = { ...render(found, request, selection, values, new Set([PhraseId.format(id)])), lang: found.locale };
     return values ? PhraseText.substitute(text, values) : text;
