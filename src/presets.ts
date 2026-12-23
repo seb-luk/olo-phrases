@@ -42,6 +42,7 @@ export const oloteoPhrases: readonly CatalogueSource[] = [
         'Some parameters of your [request](common_request){.embed} do not match the specifications. Please check your entries.',
       bodyUnparsable:
         'The [content](common_content){.embed} of your [request](common_request){.embed} could not be read.',
+      forbidden: 'You don’t have the rights that this [action](common_operation){.embed} needs.',
       moved: 'Your [content](common_content){.embed} has been moved to a new location.',
       noChangesRequired: 'The desired [update](common_update){.embed} has already been made, so it was not made again.',
       noContent: 'No [content](common_content){.embed} is available for your [request](common_request){.embed}.',
@@ -56,6 +57,8 @@ export const oloteoPhrases: readonly CatalogueSource[] = [
       toManyRequests:
         'At the moment we are receiving too many [requests](common_request){.embed selector="plural"} from you.',
       toBigPayload: 'The payload of your [request](common_request){.embed} is too big for us to handle.',
+      unsupportedMediaType:
+        'The [content](common_content){.embed} of your [request](common_request){.embed} has a format that is not supported.',
     },
   },
   {
@@ -86,6 +89,7 @@ export const oloteoPhrases: readonly CatalogueSource[] = [
         'Einige Parameter Ihrer [Anfrage](common_request){.embed selector="genitiv"} entsprechen nicht den Vorgaben. Bitte überprüfen Sie Ihre Eingaben.',
       bodyUnparsable:
         'Der [Inhalt](common_content){.embed} Ihrer [Anfrage](common_request){.embed selector="genitiv"} konnte nicht gelesen werden.',
+      forbidden: 'Für diese [Aktion](common_operation){.embed selector="accusativ"} fehlen Ihnen die nötigen Rechte.',
       moved: 'Der gewünschte [Inhalt](common_content){.embed} wurde an einen neuen Ort verschoben.',
       noChangesRequired:
         'Die gewünschte [Änderung](common_update){.embed} ist bereits umgesetzt und wurde daher nicht erneut ausgeführt.',
@@ -104,6 +108,8 @@ export const oloteoPhrases: readonly CatalogueSource[] = [
         'Im Moment erhalten wir zu viele [Anfragen](common_request){.embed selector="accusativ plural"} von Ihnen.',
       toBigPayload:
         'Die Datenmenge Ihrer [Anfrage](common_request){.embed selector="genitiv"} ist zu groß für unsere Verarbeitung.',
+      unsupportedMediaType:
+        'Der [Inhalt](common_content){.embed} Ihrer [Anfrage](common_request){.embed selector="genitiv"} hat ein Format, das nicht unterstützt wird.',
     },
   },
   {

@@ -65,7 +65,7 @@ describe('load', () => {
     const first = await phrases.load(['search', 'other'], { locale: 'en-GB' });
     expect(first.failed.map(({ domain }) => domain).sort()).toEqual(['common', 'search']);
     expect(first.missing).toEqual([{ domain: 'other', locale: 'en-GB' }]);
-    expect((first.failed.find(({ domain }) => domain === 'search')?.error as Error).message).toBe('offline');
+    expect(first.failed.find(({ domain }) => domain === 'search')?.error).toMatchObject({ message: 'offline' });
 
     files['search en-GB'] = catalogue('search', 'en-GB', { found: 'Found' });
     const second = await phrases.load(['search', 'other'], { locale: 'en-GB' });

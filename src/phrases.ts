@@ -114,9 +114,15 @@ export function createPhrases<T extends string>(options: PhrasesOptions<T>): Phr
 
   const addCatalogue = (catalogue: Catalogue, locale: T) => {
     let byLocale = store.get(catalogue.domain);
-    if (!byLocale) store.set(catalogue.domain, (byLocale = new Map()));
+    if (!byLocale) {
+      byLocale = new Map();
+      store.set(catalogue.domain, byLocale);
+    }
     let byKey = byLocale.get(locale);
-    if (!byKey) byLocale.set(locale, (byKey = new Map()));
+    if (!byKey) {
+      byKey = new Map();
+      byLocale.set(locale, byKey);
+    }
     for (const [key, phrase] of Object.entries(catalogue.phrases)) byKey.set(key, phrase);
   };
 
